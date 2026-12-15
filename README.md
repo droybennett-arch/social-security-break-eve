@@ -8,13 +8,22 @@ Download `index.html` and open it in any modern browser. It runs entirely offlin
 
 ## Features
 
+- Optional birthdate with calendar months for the comparison ages, selected lifespan, and crossover.
+- Editable gross monthly benefit estimates for ages 63½ and 67, with immediate recalculation.
+
 - Life-expectancy slider from ages 65–100, in monthly increments.
 - Cumulative payout chart, estimated crossover age, and lifetime benefit difference.
 - Optional annual COLA and an invested-value comparison with an annual return assumption.
 - Accessible labels, keyboard controls, responsive layout, and a numeric comparison table.
 - Detailed methodology and limitations in expandable sections.
 
-## Starting benefit estimates
+## Personalizing the calculator
+
+Enter separate gross monthly estimates for age 63½ and age 67 on a consistent dollar basis. Birthdate is optional: it adds calendar months only and does not infer Social Security amounts or change the fixed comparison ages. Reset assumptions preserves the personal fields; reloading restores the example defaults. Personal values stay in memory in the browser and are not stored or uploaded.
+
+The input checks reject future or invalid birthdates and monthly benefit amounts outside $0.01–$50,000. When an input is invalid, an error explains that displayed results are from the last valid inputs.
+
+## Example starting benefit estimates
 
 Based on the March 13, 2026 benefit estimate supplied for this analysis:
 
@@ -42,3 +51,5 @@ Checked baseline totals, mathematical crossover, payment start timing, slider en
 ## Optional website hosting
 
 The root `index.html` is ready for static hosting. For GitHub Pages, choose Settings → Pages → Deploy from a branch → main → / (root), if available for this repository. Uploading the files does not itself enable hosting.
+
+Personalization checks also cover custom payout totals and crossover, birthdate conversion, leap-day handling, invalid/blank inputs, and reset behavior.
