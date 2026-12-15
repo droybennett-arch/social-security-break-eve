@@ -1,0 +1,28 @@
+name: Verify published website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-public-page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Verify calculator is publicly accessible
+        shell: bash
+        run: |
+          url='https://droybennett-arch.github.io/social-security-break-eve/index.html'
+          for attempt in $(seq 1 20); do
+            status=$(curl --silent --show-error --location --max-time 15 --header 'Cache-Control: no-cache' --output /tmp/calculator.html --write-out '%{http_code}' "$url?verify=$GITHUB_RUN_ID-$attempt") || status=000
+            echo "Attempt $attempt: HTTP $status"
+            if [ "$status" = 200 ] && grep -Fq 'When waiting pays' /tmp/calculator.html && grep -Fq 'function simulate(' /tmp/calculator.html; then
+              echo "Verified live calculator: $url"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo 'The public calculator is still unavailable.'
+          head -c 1000 /tmp/calculator.html || true
+          exit 1
