@@ -1,6 +1,6 @@
 # Social Security break-even explorer
 
-Compare claiming at **62, 67, and 70 simultaneously** using your estimated monthly benefit at each age.
+Compare claiming at **62, 67, and 70 simultaneously**, plus an optional fourth age, using your estimated monthly benefit at each age.
 
 [Open the website](https://droybennett-arch.github.io/social-security-break-eve/). Alternatively, download `index.html` and open it in a modern browser; it works offline with no external dependencies.
 
@@ -16,7 +16,13 @@ All three claiming ages appear together:
 - Separate break-even ages for 67 versus 62, 70 versus 62, and 70 versus 67.
 - A numeric table with a column for each claiming age.
 
-Each strategy uses the matching entered benefit directly. There is no interpolation between claiming ages or choice of two comparison ages. All three monthly inputs are required. The original statement supplied $1,940 at 67 and $2,423 at 70 but did not provide a benefit at exactly 62, so no age-62 amount is assumed.
+Each strategy uses the matching entered benefit directly. There is no interpolation between claiming ages. All three base monthly inputs are required; the custom benefit is required only while the optional strategy is enabled. The original statement supplied $1,940 at 67 and $2,423 at 70 but did not provide a benefit at exactly 62, so no age-62 amount is assumed.
+
+## Optional custom claiming age
+
+Select **Add another claiming age**, enter whole years and months (for example, 63 years and 6 months), and enter the monthly benefit estimate for that exact age. The custom age must be strictly between 62 and 70 and different from 67. Its amount is entered directly; it is not inferred from the other benefits.
+
+The custom strategy appears as a fourth total, chart line, and table column, and is included in the lifetime leader/difference calculation. Three additional break-even comparisons are shown against ages62,67, and 70. Pairwise comparisons always identify the earlier and later claiming ages correctly. Turning the optional strategy off restores the original three-strategy comparison without clearing its inputs. Reset assumptions preserves the optional strategy inputs.
 
 ## Method
 
@@ -33,3 +39,5 @@ Checked all three totals, independent input sensitivity, three chart lines, the 
 ## Limitations
 
 Educational comparison only. It excludes actual SSA calendar payment lags and eligibility details, income taxes, Medicare premiums, earnings-test effects, changes in work history, spouse and survivor benefits, future law changes, and the cost of funding expenses while waiting. Verify exact estimates, dollar basis, and work assumptions with SSA. The website provides detailed methodology.
+
+Custom-age validation covers both intervals (62–67 and 67–70), six pairwise crossover formulas, years/month labels, payment-start rounding, independent custom payouts, invalid or duplicate ages, disabling, winner selection, dates, investment/COLA behavior, reset, narrow chart geometry, and markup consistency.
