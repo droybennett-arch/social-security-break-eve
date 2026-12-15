@@ -1,55 +1,37 @@
 # Social Security break-even explorer
 
-A self-contained, responsive calculator comparing Social Security claiming at **63 years, 6 months** with claiming at **67**.
+A standalone, responsive calculator calibrated from your estimated gross monthly benefits at ages **62, 67, and 70**.
 
-## Open the calculator
+## Use the calculator
 
-Download `index.html` and open it in any modern browser. It runs entirely offline with no dependencies, tracking, or data uploads.
+Open [the live website](https://droybennett-arch.github.io/social-security-break-eve/), or download `index.html` and open it in a modern browser. There are no external dependencies. Personal inputs remain in browser memory and are not saved or uploaded.
 
-## Features
+1. Enter monthly benefit estimates at 62, 67, and 70 using the same dollar basis and work assumptions.
+2. Optionally enter a birthdate to show approximate calendar months.
+3. Choose two claiming ages from 62–70, in monthly increments. Defaults are 63½ and 67.
+4. Adjust lifespan from 65–100 and optionally explore COLA and investment returns.
 
-- Optional birthdate with calendar months for the comparison ages, selected lifespan, and crossover.
-- Editable gross monthly benefit estimates for ages 63½ and 67, with immediate recalculation.
+All three benefit inputs must be provided before results appear. The original statement showed $1,940 at 67 and $2,423 at 70, but no amount at exactly 62, so the calculator does not assume an age-62 benefit.
 
-- Life-expectancy slider from ages 65–100, in monthly increments.
-- Cumulative payout chart, estimated crossover age, and lifetime benefit difference.
-- Optional annual COLA and an invested-value comparison with an annual return assumption.
-- Accessible labels, keyboard controls, responsive layout, and a numeric comparison table.
-- Detailed methodology and limitations in expandable sections.
+## Calibration and calculations
 
-## Personalizing the calculator
+At 62, 67, and 70, the model uses your exact entered amounts. Intermediate claiming ages use piecewise linear interpolation:
 
-Enter separate gross monthly estimates for age 63½ and age 67 on a consistent dollar basis. Birthdate is optional: it adds calendar months only and does not infer Social Security amounts or change the fixed comparison ages. Reset assumptions preserves the personal fields; reloading restores the example defaults. Personal values stay in memory in the browser and are not stored or uploaded.
+- Ages 62–67: B(a) = B62 + (B67 − B62) × (a − 62) / 5.
+- Ages 67–70: B(a) = B67 + (B70 − B67) × (a − 67) / 3.
 
-The input checks reject future or invalid birthdates and monthly benefit amounts outside $0.01–$50,000. When an input is invalid, an error explains that displayed results are from the last valid inputs.
+Interpolation is an approximation, not SSA's month-specific benefit formula. The model does not extrapolate outside 62–70, determine full retirement age from birthdate, or verify the user's SSA estimates.
 
-## Example starting benefit estimates
+Payments accrue from each chosen claiming age and are credited at the end of monthly intervals. Cumulative benefits, the chart, comparison table, lifetime difference, and crossover update together. The model starts at age 62 and searches for crossover through 110; the chart ends at 100. Initial ties before payments begin do not count as crossover.
 
-Based on the March 13, 2026 benefit estimate supplied for this analysis:
+COLA uses smooth monthly growth from a common age-62 dollar basis for both strategies, including the waiting period. Invested-value mode invests every payment with effective annual returns compounded monthly and no withdrawals. Results are nominal, before taxes and fees.
 
-| Claiming age | Monthly benefit |
-| --- | ---: |
-| 63 | $1,423 |
-| 64 | $1,527 |
-| 63½ | $1,475 (linear interpolation) |
-| 67 | $1,940 |
-
-The 63½ amount is an approximation, not an official SSA estimate for a specific month.
-
-With zero COLA and investment return, the interpolated crossover is approximately **78 years, 1 month**. At age 85, cumulative benefits are **$380,550** when claiming early versus **$419,040** when waiting: a **$38,490** difference.
-
-## Model assumptions
-
-Payments are credited at monthly interval ends, with 42 early payments before the late strategy begins accruing benefits. COLA is approximated using smooth monthly growth on both benefits from a common age-63½ basis, including the waiting period. In invested-value mode, every payment is invested with no withdrawals; the effective annual return compounds monthly. Amounts are nominal, before taxes and fees. The model searches for crossover through age 110 and displays the chart through 100.
-
-This comparison excludes actual SSA calendar payment lags, taxes, Medicare deductions, earnings-test effects, changes in work history, spouse/survivor benefits, future legislation, and funding expenses while waiting. Verify exact benefit amounts and statement assumptions with SSA before making a claiming decision.
+Reset assumptions preserves benefit inputs and birthdate while restoring the comparison ages, lifespan, COLA, and return. Reloading clears personal inputs. Invalid inputs hide results; decreasing age-based benefit estimates produce an advisory while preserving the entered values.
 
 ## Validation
 
-Checked baseline totals, mathematical crossover, payment start timing, slider endpoints, chart geometry, COLA behavior, investment return behavior, and a no-crossover scenario. The original calculator layout was visually checked in a browser.
+Checked exact calibration anchors, interpolation on both segments, payout totals and mathematical crossovers, age-70 input sensitivity, monthly payment timing, lifespan before claiming, input and claiming-age validation, zero-value chart geometry, COLA and investment behavior, leap-day dates, reset behavior, and markup consistency. A GitHub Actions check confirms both public URLs return HTTP 200 and contain the current calibration fields.
 
-## Optional website hosting
+## Limitations
 
-The root `index.html` is ready for static hosting. For GitHub Pages, choose Settings → Pages → Deploy from a branch → main → / (root), if available for this repository. Uploading the files does not itself enable hosting.
-
-Personalization checks also cover custom payout totals and crossover, birthdate conversion, leap-day handling, invalid/blank inputs, and reset behavior.
+This is an educational comparison. It excludes actual SSA payment-calendar lags and eligibility details, taxes, Medicare premiums, earnings-test effects, changes in work history, spouse and survivor benefits, future law changes, and the cost of funding expenses while waiting. Verify exact benefits for the chosen claiming month and check dollar-basis and work assumptions with SSA. The in-page methodology explains payment timing, interpolation, COLA, and investment assumptions.
