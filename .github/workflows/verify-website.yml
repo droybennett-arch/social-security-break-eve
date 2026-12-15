@@ -13,12 +13,18 @@ jobs:
       - name: Verify calculator is publicly accessible
         shell: bash
         run: |
-          url='https://droybennett-arch.github.io/social-security-break-eve/index.html'
+          base='https://droybennett-arch.github.io/social-security-break-eve'
           for attempt in $(seq 1 20); do
-            status=$(curl --silent --show-error --location --max-time 15 --header 'Cache-Control: no-cache' --output /tmp/calculator.html --write-out '%{http_code}' "$url?verify=$GITHUB_RUN_ID-$attempt") || status=000
-            echo "Attempt $attempt: HTTP $status"
-            if [ "$status" = 200 ] && grep -Fq 'When waiting pays' /tmp/calculator.html && grep -Fq 'function simulate(' /tmp/calculator.html; then
-              echo "Verified live calculator: $url"
+            passed=0
+            for url in "$base/" "$base/index.html"; do
+              status=$(curl --silent --show-error --location --max-time 10 --output /tmp/calculator.html --write-out '%{http_code}' "$url") || status=000
+              echo "Attempt $attempt: HTTP $status $url"
+              if [ "$status" = 200 ] && grep -Fq 'When waiting pays' /tmp/calculator.html && grep -Fq 'function simulate(' /tmp/calculator.html; then
+                passed=$((passed + 1))
+              fi
+            done
+            if [ "$passed" = 2 ]; then
+              echo 'Verified both exact public calculator URLs.'
               exit 0
             fi
             sleep 15
