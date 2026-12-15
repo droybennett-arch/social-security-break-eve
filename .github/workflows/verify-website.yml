@@ -19,7 +19,7 @@ jobs:
             for url in "$base/" "$base/index.html"; do
               status=$(curl --silent --show-error --location --max-time 10 --output /tmp/calculator.html --write-out '%{http_code}' "$url") || status=000
               echo "Attempt $attempt: HTTP $status $url"
-              if [ "$status" = 200 ] && grep -Fq 'When waiting pays' /tmp/calculator.html && grep -Fq 'function simulate(' /tmp/calculator.html; then
+              if [ "$status" = 200 ] && grep -Fq 'When waiting pays' /tmp/calculator.html && grep -Fq 'function simulate(' /tmp/calculator.html && grep -Fq 'id="birthdate"' /tmp/calculator.html && grep -Fq 'id="earlyBenefit"' /tmp/calculator.html && grep -Fq 'id="lateBenefit"' /tmp/calculator.html; then
                 passed=$((passed + 1))
               fi
             done
